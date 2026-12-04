@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Platshållare för bild">
+  <rect width="800" height="450" fill="#e2e9e5"/>
+  <rect x="24" y="24" width="752" height="402" rx="14" fill="none" stroke="#19323c" stroke-width="3" stroke-dasharray="14 12" opacity="0.45"/>
+  <circle cx="250" cy="165" r="34" fill="#f2545b"/>
+  <path d="M110 350 L300 210 L420 300 L520 235 L690 350 Z" fill="#19323c" opacity="0.8"/>
+  <text x="400" y="408" text-anchor="middle" font-family="Outfit, Arial, sans-serif" font-size="30" font-weight="700" fill="#a93f55">PLATSHÅLLARE – bild saknas</text>
+</svg>

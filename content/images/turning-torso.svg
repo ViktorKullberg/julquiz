@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 480">
+  <!-- An own drawing, used as a stand-in. Swap it for a photo by putting a jpg in this folder
+       and naming it in quiz.json. -->
+  <rect width="400" height="480" fill="#e7eef0"/>
+  <circle cx="318" cy="84" r="34" fill="#f3f7f0"/>
+  <rect y="430" width="400" height="50" fill="#19323c"/>
+  <!-- low houses for scale -->
+  <rect x="34" y="398" width="58" height="32" fill="#8c5e58"/>
+  <rect x="100" y="408" width="40" height="22" fill="#a93f55"/>
+  <rect x="286" y="402" width="50" height="28" fill="#8c5e58"/>
+  <rect x="342" y="412" width="36" height="18" fill="#a93f55"/>
+  <!-- the tower: nine blocks, each turned a little further than the one below -->
+  <g fill="#f9fbf8" stroke="#19323c" stroke-width="2.5" stroke-linejoin="round">
+    <polygon points="160,430 246,430 242,390 166,390"/>
+    <polygon points="166,386 242,386 237,346 173,346"/>
+    <polygon points="173,342 237,342 231,302 181,302"/>
+    <polygon points="181,298 231,298 226,258 188,258"/>
+    <polygon points="188,254 226,254 222,214 193,214"/>
+    <polygon points="193,210 222,210 221,170 196,170"/>
+    <polygon points="196,166 221,166 222,126 197,126"/>
+    <polygon points="197,122 222,122 225,82 196,82"/>
+    <polygon points="196,78 225,78 229,40 194,40"/>
+  </g>
+  <!-- the steel spine up the side -->
+  <path d="M250 430 L246 386 L241 342 L235 298 L230 254 L226 210 L225 166 L226 122 L229 78 L232 40"
+        fill="none" stroke="#f2545b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

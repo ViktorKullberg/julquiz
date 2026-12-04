@@ -1,0 +1,264 @@
+{
+  // JulSpåret – innehållet. Ändra fritt och tryck "Ladda om frågor" i spelledarvyn.
+  //
+  // En omgång = ett resmål:
+  //   destination  resmålet. "accept" = andra stavningar som godkänns direkt (du kan alltid rätta om).
+  //   clues        ledtrådar, en per poängnivå (10, 8, 6, 4, 2)
+  //   questions    följdfrågor som lagen svarar på i mobilen
+  //   music        musikfrågor (du spelar låten själv; hostNote syns bara för dig)
+  //
+  // Resan: lagen skriver sitt svar när de vill. Svaret låses på poängen som gäller då,
+  // och du rättar alla svar när resan är slut. Flera lag kan alltså få 10 poäng.
+  //
+  // Varje fråga har ett tema ("theme") som visas ovanför frågan: Historia, Sport,
+  // Populärkultur, Politik, Geografi, Vetenskap, Mat och dryck, Musik … Skriv vad du vill.
+  //
+  // Frågetyper ("type"):
+  //   "choice"  flerval. "answer" måste vara exakt ett av "options". Rättas automatiskt.
+  //   "text"    fritext. Du rättar med ett tryck per lag. "accept" = stavningar som godkänns direkt.
+  //   "number"  närmast vinner. "answer" är talet, "unit" visas efter (t.ex. "meter"). Rättas automatiskt.
+  //   "order"   rätt ordning. Skriv "order" i RÄTT ordning; lagen får alternativen blandade. Rättas automatiskt.
+  //   "who"     Vem där? En miniresa med egna "clues" (t.ex. 6, 4, 2 poäng). Lagen svarar när de vill
+  //             och svaret låses på ledtrådens poäng. Du stegar ledtrådarna och rättar efteråt.
+  //   "list"    Listan. "items" = allt som räknas, "max" = hur många ett lag får nämna (standard 5).
+  //             Ett poäng per rätt. Exakta träffar räknas automatiskt; du justerar med plus och minus.
+  //
+  // Bild på en fråga (fungerar med alla typer):
+  //   "image"   filnamn i mappen content/images (jpg, png, svg …) eller en hel webbadress
+  //   "reveal": "blur"   bilden börjar suddig och blir skarp på 25 sekunder
+  //
+  // "points" (standard 2) kan sättas per fråga. En omgång utan "destination" hoppas över,
+  // så mallarna längst ner kan stå kvar tills de fylls i.
+  "title": "JulSpåret",
+  "rounds": [
+    {
+      "destination": "Malmö",
+      "accept": ["Malmo", "Malmö stad"],
+      "intro": "Tåget rullar ut från perrongen. Vart är vi på väg?",
+      "fact": "Malmö blev svenskt 1658 och är i dag Sveriges tredje största stad.",
+      "clues": [
+        {
+          "points": 10,
+          "text": "Vi är på väg mot en stad vars namn från början betyder ungefär \"grushögarna\". Sitt vapen, ett krönt rött griphuvud, fick staden år 1437 av unionskungen Erik av Pommern."
+        },
+        {
+          "points": 8,
+          "text": "Här ligger Nordens äldsta bevarade renässansslott. I dess fängelse satt på 1500-talet en skotsk jarl – tredje maken till Maria Stuart."
+        },
+        {
+          "points": 6,
+          "text": "Stadens väldiga varvskran var länge dess landmärke. År 2002 monterades den ner och skeppades till Sydkorea – såld för en dollar."
+        },
+        {
+          "points": 4,
+          "text": "Tre gånger har Eurovision Song Contest avgjorts här: 1992, 2013 och 2024. Stadens himmelsblå fotbollslag har vunnit fler SM-guld än något annat."
+        },
+        {
+          "points": 2,
+          "text": "Sveriges tredje största stad. Här vrider sig Turning Torso mot himlen, och härifrån går Öresundsbron över till Köpenhamn."
+        }
+      ],
+      "questions": [
+        {
+          // Bildfråga som växer fram: bilden är suddig först.
+          "theme": "Arkitektur",
+          "type": "text",
+          "text": "Vilken byggnad växer fram i bilden?",
+          "image": "turning-torso.svg",
+          "reveal": "blur",
+          "answer": "Turning Torso",
+          "accept": ["Torson", "Turning Torson", "Torso"]
+        },
+        {
+          // Närmast vinner.
+          "theme": "Arkitektur",
+          "type": "number",
+          "text": "Hur hög är Turning Torso?",
+          "answer": "190",
+          "unit": "meter"
+        },
+        {
+          // Bildfråga med flerval.
+          "theme": "Historia",
+          "type": "choice",
+          "text": "Vilket år invigdes bron på bilden?",
+          "image": "oresundsbron.svg",
+          "options": ["1998", "2000", "2002", "2005"],
+          "answer": "2000"
+        },
+        {
+          // Rätt ordning: skrivs i rätt ordning här, lagen får dem blandade.
+          "theme": "Geografi",
+          "type": "order",
+          "text": "Ordna städerna från norr till söder.",
+          "order": ["Helsingborg", "Landskrona", "Malmö", "Trelleborg"]
+        },
+        {
+          // Vem där? En miniresa: svaret låses på poängen för ledtråden som visas.
+          "theme": "Sport",
+          "type": "who",
+          "text": "Vem där? En känd Malmöbo.",
+          "clues": [
+            { "points": 6, "text": "Jag föddes i Malmö 1981. Min karriär tog mig till klubbar i sju länder, och som ung tränade jag taekwondo." },
+            { "points": 4, "text": "Jag växte upp i Rosengård och gjorde 62 mål för Sveriges landslag – fler än någon annan." },
+            { "points": 2, "text": "Min självbiografi heter \"Jag är Zlatan\"." }
+          ],
+          "answer": "Zlatan Ibrahimović",
+          "accept": ["Zlatan", "Zlatan Ibrahimovic", "Ibrahimovic", "Ibra"]
+        },
+        {
+          // Listan: lagen nämner upp till "max" stycken, ett poäng per rätt.
+          "theme": "Samhälle",
+          "type": "list",
+          "text": "Malmö är Sveriges tredje största kommun. Vilka fler ligger på tio-i-topp?",
+          "max": 5,
+          "items": ["Stockholm", "Göteborg", "Uppsala", "Linköping", "Örebro", "Västerås", "Helsingborg", "Norrköping", "Jönköping"]
+        }
+      ],
+      "music": [
+        {
+          "theme": "Musik",
+          "type": "choice",
+          "text": "Den här låten vann Eurovision Song Contest i Malmö 2013. Vilket land tävlade den för?",
+          "options": ["Sverige", "Norge", "Danmark", "Nederländerna"],
+          "answer": "Danmark",
+          "hostNote": "Spela: Emmelie de Forest – Only Teardrops"
+        },
+        {
+          "theme": "Musik",
+          "type": "text",
+          "text": "Låten spelades in i Tambourine Studios i Malmö. Vad heter bandet?",
+          "answer": "The Cardigans",
+          "accept": ["Cardigans"],
+          "hostNote": "Spela: The Cardigans – Lovefool"
+        }
+      ]
+    },
+
+    // ---------- Resmål 2: fyll i "destination" så kommer omgången med ----------
+    // Upplägg: Historia (fritext) · Sport (flerval) · Historia (bild: vem är personen?)
+    //          · Politik (närmast vinner) · Populärkultur (Vem där?) · två musikfrågor
+    {
+      "destination": "",
+      "accept": [],
+      "intro": "Nästa tåg står redo. Vart är vi på väg?",
+      "fact": "",
+      "clues": [
+        { "points": 10, "text": "" },
+        { "points": 8, "text": "" },
+        { "points": 6, "text": "" },
+        { "points": 4, "text": "" },
+        { "points": 2, "text": "" }
+      ],
+      "questions": [
+        {
+          "theme": "Historia",
+          "type": "text",
+          "text": "",
+          "answer": "",
+          "accept": []
+        },
+        {
+          "theme": "Sport",
+          "type": "choice",
+          "text": "",
+          "options": ["", "", "", ""],
+          "answer": ""
+        },
+        {
+          // Lägg bilden i content/images och skriv filnamnet i "image".
+          "theme": "Historia",
+          "type": "choice",
+          "text": "Vilken historisk person är det här?",
+          "image": "",
+          "options": ["", "", "", ""],
+          "answer": ""
+        },
+        {
+          "theme": "Politik",
+          "type": "number",
+          "text": "",
+          "answer": "",
+          "unit": ""
+        },
+        {
+          "theme": "Populärkultur",
+          "type": "who",
+          "text": "Vem där?",
+          "clues": [
+            { "points": 6, "text": "" },
+            { "points": 4, "text": "" },
+            { "points": 2, "text": "" }
+          ],
+          "answer": "",
+          "accept": []
+        }
+      ],
+      "music": [
+        { "theme": "Musik", "type": "text", "text": "", "answer": "", "accept": [], "hostNote": "Spela: " },
+        { "theme": "Musik", "type": "choice", "text": "", "options": ["", "", "", ""], "answer": "", "hostNote": "Spela: " }
+      ]
+    },
+
+    // ---------- Resmål 3 ----------
+    // Upplägg: Politik (flerval) · Populärkultur (bild som växer fram) · Sport (Listan)
+    //          · Historia (rätt ordning) · Mat och dryck (närmast vinner) · två musikfrågor
+    {
+      "destination": "",
+      "accept": [],
+      "intro": "Sista resan för kvällen. Vart är vi på väg?",
+      "fact": "",
+      "clues": [
+        { "points": 10, "text": "" },
+        { "points": 8, "text": "" },
+        { "points": 6, "text": "" },
+        { "points": 4, "text": "" },
+        { "points": 2, "text": "" }
+      ],
+      "questions": [
+        {
+          "theme": "Politik",
+          "type": "choice",
+          "text": "",
+          "options": ["", "", "", ""],
+          "answer": ""
+        },
+        {
+          // Lägg bilden i content/images och skriv filnamnet i "image".
+          "theme": "Populärkultur",
+          "type": "text",
+          "text": "Vem eller vad växer fram i bilden?",
+          "image": "",
+          "reveal": "blur",
+          "answer": "",
+          "accept": []
+        },
+        {
+          "theme": "Sport",
+          "type": "list",
+          "text": "",
+          "max": 5,
+          "items": ["", "", "", "", "", ""]
+        },
+        {
+          // Skriv händelserna i RÄTT ordning, äldst först.
+          "theme": "Historia",
+          "type": "order",
+          "text": "Ordna händelserna från äldst till nyast.",
+          "order": ["", "", "", ""]
+        },
+        {
+          "theme": "Mat och dryck",
+          "type": "number",
+          "text": "",
+          "answer": "",
+          "unit": ""
+        }
+      ],
+      "music": [
+        { "theme": "Musik", "type": "text", "text": "", "answer": "", "accept": [], "hostNote": "Spela: " },
+        { "theme": "Musik", "type": "choice", "text": "", "options": ["", "", "", ""], "answer": "", "hostNote": "Spela: " }
+      ]
+    }
+  ]
+}

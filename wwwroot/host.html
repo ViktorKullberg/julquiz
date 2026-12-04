@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JulSpåret – spelledare</title>
+  <link rel="stylesheet" href="css/jul.css">
+</head>
+<body>
+  <div class="host-app">
+    <header class="host-head">
+      <span id="brand"></span><h1>JulSpåret</h1>
+      <div class="where" id="where">Ansluter…</div>
+      <button class="btn ghost small" id="testSound">Testa ljudet</button>
+    </header>
+
+    <div class="conn" id="conn" hidden>Ingen kontakt med servern. Återansluter…</div>
+
+    <main class="host-main" id="main"></main>
+
+    <aside class="host-side">
+      <div class="card">
+        <h3 style="margin-bottom:8px">Lag</h3>
+        <div id="teams"></div>
+        <div id="addWrap" hidden>
+          <form class="add-team" id="addTeam" autocomplete="off" style="margin-top:12px">
+            <input id="teamName" maxlength="24" placeholder="Lägg till ett lag för hand">
+            <button class="btn small" type="submit">Lägg till</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="card" style="display:grid;gap:10px">
+        <h3>Verktyg</h3>
+        <label class="url-row">Adress i QR-koderna
+          <input id="baseUrl" spellcheck="false">
+        </label>
+        <div class="row">
+          <button class="btn ghost small" data-act="reload">Ladda om frågor</button>
+          <button class="btn ghost small" data-act="reset">Nollställ poängen</button>
+          <button class="btn ghost small" data-act="newgame">Ny spelomgång</button>
+        </div>
+        <p class="muted" id="toolMsg" style="font-size:.9rem"></p>
+      </div>
+    </aside>
+  </div>
+
+  <div class="host-bar">
+    <button class="btn ghost" id="undo" data-act="undo" disabled>↶ Ångra</button>
+    <div class="row grow" id="bar"></div>
+  </div>
+
+  <dialog class="qr-dialog" id="qrDialog">
+    <h2 id="qrName"></h2>
+    <div id="qrBig"></div>
+    <p class="url" id="qrUrl"></p>
+    <form method="dialog"><button class="btn" style="margin-top:12px">Stäng</button></form>
+  </dialog>
+
+  <script src="lib/signalr.min.js"></script>
+  <script src="lib/qrcode.js"></script>
+  <script src="js/train.js"></script>
+  <script src="js/host.js"></script>
+</body>
+</html>

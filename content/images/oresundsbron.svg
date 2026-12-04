@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340">
+  <!-- An own drawing, used as a stand-in. Swap it for a photo by putting a jpg in this folder
+       and naming it in quiz.json. -->
+  <rect width="600" height="340" fill="#e7eef0"/>
+  <circle cx="486" cy="78" r="30" fill="#f3f7f0"/>
+  <rect y="262" width="600" height="78" fill="#19323c"/>
+  <path d="M0 276h600M0 296h600M0 318h600" stroke="#f3f7f0" stroke-width="1.5" opacity=".18"/>
+
+  <!-- the low approach spans -->
+  <g fill="#8c5e58">
+    <rect x="34" y="204" width="7" height="60"/><rect x="88" y="200" width="7" height="64"/>
+    <rect x="142" y="197" width="7" height="67"/><rect x="451" y="197" width="7" height="67"/>
+    <rect x="505" y="200" width="7" height="64"/><rect x="559" y="204" width="7" height="60"/>
+  </g>
+
+  <!-- the cables, fanning down from the two pairs of pylons -->
+  <g stroke="#19323c" stroke-width="1.6" fill="none">
+    <path d="M222 70L160 196M222 82L176 196M222 94L192 196M222 106L207 196"/>
+    <path d="M222 70L296 196M222 82L278 196M222 94L260 196M222 106L242 196"/>
+    <path d="M378 70L304 196M378 82L322 196M378 94L340 196M378 106L358 196"/>
+    <path d="M378 70L440 196M378 82L424 196M378 94L408 196M378 106L393 196"/>
+  </g>
+
+  <!-- pylons -->
+  <g fill="#f9fbf8" stroke="#19323c" stroke-width="2.5">
+    <rect x="214" y="56" width="16" height="208"/>
+    <rect x="370" y="56" width="16" height="208"/>
+  </g>
+
+  <!-- the deck, a slight arch: road above, railway below -->
+  <path d="M0 206 Q300 184 600 206 L600 220 Q300 198 0 220Z" fill="#f2545b"/>
+  <path d="M0 220 Q300 198 600 220" fill="none" stroke="#19323c" stroke-width="2.5"/>
+</svg>

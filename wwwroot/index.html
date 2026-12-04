@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f3f7f0">
+  <title>JulSpåret</title>
+  <link rel="stylesheet" href="css/jul.css">
+  <script>
+    // Phones have no console we can read: errors are sent to the server log as a request line.
+    window.__log = function (m) {
+      try { new Image().src = '/clientlog?m=' + encodeURIComponent(String(m).slice(0, 700)); } catch (e) { }
+    };
+    window.addEventListener('error', function (e) {
+      __log('ERR ' + e.message + ' @' + String(e.filename || '').split('/').pop() + ':' + e.lineno);
+    });
+    window.addEventListener('unhandledrejection', function (e) {
+      __log('REJ ' + (e.reason && e.reason.message || e.reason));
+    });
+  </script>
+</head>
+<body class="team">
+  <main class="team-app" id="app">
+    <header class="team-head" id="head"></header>
+    <div class="conn" id="conn" hidden>Återansluter…</div>
+    <section class="stage" id="stage"></section>
+    <footer class="actions" id="actions"></footer>
+  </main>
+  <script src="lib/signalr.min.js"></script>
+  <script src="js/train.js"></script>
+  <script src="js/team.js"></script>
+</body>
+</html>
