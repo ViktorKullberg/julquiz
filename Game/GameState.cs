@@ -70,6 +70,9 @@ public class GameState
 
     // Which clue a "who" question is on.
     public int QuestionClue { get; set; }
+
+    // The host reads a part of the round out before the phones get it: false until it is sent.
+    public bool QuestionSent { get; set; }
     // Every answer of the evening: "round:question" -> team -> answer. Graded at the end.
     public Dictionary<string, Dictionary<string, TeamAnswer>> Answers { get; set; } = [];
 }

@@ -215,6 +215,7 @@ public class GameEngine
                     OpenQuestion(0);
                     break;
                 case Phase.Question:
+                    if (!_s.QuestionSent) { _s.QuestionSent = true; break; }   // read out first, then sent to the phones
                     var current = Round!.AllQuestions[_s.QuestionIndex];
                     if (current.Type == "who" && current.Clues is not null && _s.QuestionClue < current.Clues.Count - 1) _s.QuestionClue++;
                     else OpenQuestion(Unit.Start + Unit.Count);   // past the last one the round is closed
@@ -329,6 +330,7 @@ public class GameEngine
         }
         _s.QuestionIndex = index;
         _s.QuestionClue = 0;
+        _s.QuestionSent = false;
         _s.Phase = Phase.Question;
     }
 
@@ -344,7 +346,8 @@ public class GameEngine
         {
             if (_s.Phase != Phase.Question || _s.Teams.All(t => t.Id != teamId)) return false;
             var unit = Unit;
-            if (index < 0 || index >= unit.Start + unit.Count) return false;
+            var open = _s.QuestionSent ? unit.Start + unit.Count : unit.Start;   // what the phones have been sent
+            if (index < 0 || index >= open) return false;
             var q = Round!.AllQuestions[index];
             if (!Clean(q, ref text)) return false;
             int? awarded = null;
@@ -567,6 +570,39 @@ public class GameEngine
 
     // ---------------------------------------------------------------- views
 
+    /// <summary>Everything the teams have answered, as a semicolon file Excel opens: the scores first, then one line per answer.</summary>
+    public string Export()
+    {
+        static string Cell(string? t) => "\"" + (t ?? "").Replace("\"", "\"\"").Replace('\r', ' ').Replace('\n', ' ') + "\"";
+        static string Mark(bool? c) => c switch { true => "rätt", false => "fel", _ => "" };
+        var sb = new System.Text.StringBuilder();
+        lock (_lock)
+        {
+            sb.AppendLine("Lag;Poäng");
+            foreach (var t in _s.Teams.OrderByDescending(t => t.Score)) sb.AppendLine($"{Cell(t.Name)};{t.Score}");
+            sb.AppendLine();
+            sb.AppendLine("Omgång;Fråga;Frågetext;Facit;Lag;Svar;Rättat;Poäng");
+            // The journey of the round that is on now; earlier journeys are already in the scores.
+            if (Round is { } now)
+                foreach (var t in _s.Teams)
+                    if (_s.JourneyAnswers.TryGetValue(t.Id, out var j))
+                        sb.AppendLine($"{Cell(now.Destination)};Resan;{Cell("Vart är vi på väg?")};{Cell(now.Destination)};{Cell(t.Name)};{Cell(j.Text)};{Mark(j.Correct)};{j.Points}");
+            for (var r = 0; r < _quiz.Rounds.Count; r++)
+            {
+                var round = _quiz.Rounds[r];
+                for (var i = 0; i < round.AllQuestions.Count; i++)
+                {
+                    if (!_s.Answers.TryGetValue($"{r}:{i}", out var answers)) continue;
+                    var q = round.AllQuestions[i];
+                    foreach (var t in _s.Teams)
+                        if (answers.TryGetValue(t.Id, out var a))
+                            sb.AppendLine($"{Cell(round.Destination)};{i + 1};{Cell(q.Text)};{Cell(q.Answer)};{Cell(t.Name)};{Cell(a.Text)};{Mark(a.Correct)};{a.Awarded?.ToString() ?? ""}");
+                }
+            }
+        }
+        return sb.ToString();
+    }
+
     public Dictionary<string, object?> HostView()
     {
         lock (_lock) return View(null, host: true);
@@ -653,8 +689,11 @@ public class GameEngine
             var cur = Math.Max(0, r.Units.FindIndex(u => u.Start == s.QuestionIndex));
             var unit = r.Units[cur];
             v["unitCount"] = r.Units.Count;
-            v["current"] = cur;
-            v["units"] = r.Units.Take(cur + 1).Select((u, n) => UnitView(r, u, n, secrets: host, host, current: n == cur)).ToList();
+            // The host sees the part being read out; a team only what has been sent to the phones.
+            var shown = host || s.QuestionSent ? cur + 1 : cur;
+            v["sent"] = s.QuestionSent;
+            v["current"] = host ? cur : shown - 1;
+            v["units"] = r.Units.Take(shown).Select((u, n) => UnitView(r, u, n, secrets: host, host, current: n == cur)).ToList();
 
             // Everyone sees how far each team has come with what is on screen, never what they wrote.
             var onScreen = Enumerable.Range(unit.Start, unit.Count).ToList();

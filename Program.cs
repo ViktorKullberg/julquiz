@@ -32,6 +32,12 @@ app.UseStaticFiles(new StaticFileOptions
     OnPrepareResponse = ctx => ctx.Context.Response.Headers.CacheControl = "no-store",
 });
 app.MapHub<GameHub>("/hub");
+// Every answer as a file, for the host only: a copy to keep if something goes wrong.
+app.MapGet("/export", (string? pin, GameEngine game) =>
+    game.CheckPin(pin)
+        ? Results.File(System.Text.Encoding.UTF8.GetPreamble().Concat(System.Text.Encoding.UTF8.GetBytes(game.Export())).ToArray(),
+            "text/csv; charset=utf-8", $"julsparet-svar-{DateTime.Now:yyyyMMdd-HHmm}.csv")
+        : Results.Unauthorized());
 
 var engine = app.Services.GetRequiredService<GameEngine>();
 var lanIp = FindLanIp();

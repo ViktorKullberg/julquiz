@@ -43,7 +43,7 @@
         },
         {
           "points": 2,
-          "text": "Vi är framme i det stora äpplet. Här välkomnas man av Frihetsgudinnan."
+          "text": "Vi kliver av på Manhattan, i Frihetsgudinnans och de gula taxibilarnas stad, för en tugga av det stora äpplet."
         }
       ],
       "questions": [
@@ -76,7 +76,7 @@
         },
         {
           "type": "text",
-          "text": "Vart ska familjen egentligen resa?",
+          "text": "I Ensam hemma 2 – Vilse i New York, vart ska familjen egentligen resa?",
           "answer": "Florida",
           "accept": [
             "Miami",
@@ -84,14 +84,46 @@
             "Till Miami",
             "Miami, Florida"
           ],
-          "hostNote": "Intro: Ensam hemma 2 är en klassisk julfilm som utspelar sig i New York.",
+          "hostNote": "Intro: New York är en klassisk plats för julfilmer, och den kanske allra kändaste är Ensam hemma.",
+          "theme": "Ensam hemma 2",
+          "block": "2"
+        },
+        {
+          "type": "text",
+          "text": "Vilket hotell tar Kevin in på?",
+          "answer": "Plaza Hotel",
+          "accept": [
+            "Plaza",
+            "The Plaza",
+            "The Plaza Hotel",
+            "Hotel Plaza",
+            "Plaza Hotell",
+            "Hotell Plaza"
+          ],
+          "theme": "Ensam hemma 2",
+          "block": "2"
+        },
+        {
+          "type": "text",
+          "text": "Vilken snabbmatskedja kör just nu en kampanj med Ensam hemma?",
+          "answer": "McDonald's",
+          "accept": [
+            "McDonalds",
+            "Mc Donalds",
+            "Mc Donald's",
+            "Mcdonalds",
+            "Donken",
+            "McD",
+            "Mac Donalds",
+            "MacDonalds"
+          ],
           "theme": "Ensam hemma 2",
           "block": "2"
         },
         {
           "type": "text",
           "image": "zwarte-piet.jpg",
-          "text": "Sinterklaas omdiskuterade medhjälpare i Nederländerna.",
+          "text": "Kontroversiell mörkhyad betjänt som hjälper tomten.",
           "answer": "Zwarte Piet",
           "accept": [
             "Svarte Petter",
@@ -103,25 +135,14 @@
             "Zwarte Pieten",
             "Svarta Petter"
           ],
-          "hostNote": "Intro: En annan klassisk julfilm är Grinchen. (Fyll i mer här.)",
-          "theme": "Vem är det?",
-          "block": "3"
-        },
-        {
-          "type": "text",
-          "image": "platshallare.svg",
-          "text": "Kom ner från ett berg med tio budord.",
-          "answer": "Moses",
-          "accept": [
-            "Mose"
-          ],
+          "hostNote": "Intro: En annan klassisk julfilm är Grinchen, han som försökte stjäla julen. Men det finns fler figurer som hör högtiderna till, snälla som elaka. Vilka är de här tre?",
           "theme": "Vem är det?",
           "block": "3"
         },
         {
           "type": "text",
           "image": "krampus.jpg",
-          "text": "Följer med Sankt Nikolaus i Alperna och straffar olydiga barn.",
+          "text": "Den här otäcka figuren straffar olydiga barn.",
           "answer": "Krampus",
           "accept": [
             "Krampusen"
@@ -131,8 +152,8 @@
         },
         {
           "type": "text",
-          "image": "platshallare.svg",
-          "text": "Snål affärsman som får besök av tre andar på julnatten.",
+          "image": "scrooge.jpg",
+          "text": "En bitter, känslokall och extremt snål affärsman som hatar julen.",
           "answer": "Ebenezer Scrooge",
           "accept": [
             "Scrooge",
@@ -159,7 +180,7 @@
         },
         {
           "type": "text",
-          "text": "Vilken judisk ljushögtid firas i åtta dagar?",
+          "text": "Vilken judisk högtid firas kring jul?",
           "answer": "Chanukka",
           "accept": [
             "Hanukkah",
@@ -175,61 +196,67 @@
         },
         {
           "type": "text",
-          "text": "Nu tändas tusen juleljus på jordens ____ ____, och tusen, tusen stråla ock på himlens ____ ____.",
-          "answer": "mörka rund / djupblå grund",
+          "text": "Vilken jullåt plockades bort av flera radiostationer 2018, eftersom texten ansågs handla om en man som inte tar ett nej?",
+          "answer": "Baby, It's Cold Outside",
           "accept": [
-            "mörka rund, djupblå grund",
-            "mörka rund djupblå grund",
-            "mörka rund och djupblå grund"
+            "Baby its cold outside",
+            "Baby it's cold outside",
+            "Its cold outside",
+            "It's cold outside",
+            "Baby, its cold outside",
+            "Cold outside",
+            "Baby det är kallt därute"
           ],
-          "hostNote": "Intro: New York har gett oss kända jullåtar som Fairytale of New York. Vad kan ni om jullåtar? Fyll i texten som saknas.",
-          "theme": "Jullåtar – fyll i texten",
+          "hostNote": "Intro: New York har gett oss kända jullåtar som Fairytale of New York. Vad kan ni om jullåtar?",
+          "theme": "Jullåtar",
           "block": "5"
         },
         {
-          "placeholder": true,
-          "theme": "Jullåtar – fyll i texten",
-          "type": "text",
-          "text": "Platshållare: 5b, Last Christmas. Skriv in textraden med luckan själv i quiz.json.",
-          "answer": "gave it away",
-          "block": "5"
-        },
-        {
-          "type": "text",
-          "text": "Dashing through the snow, in a ____ ____ ____ ____.",
-          "answer": "one-horse open sleigh",
-          "accept": [
-            "one horse open sleigh",
-            "a one-horse open sleigh",
-            "one horse open sleigh"
+          "type": "fill",
+          "text": "Adolphson & Falk sjunger att de vill ha mer jul. Vad saknas i texten? Jag vill ha (1) ____ säck, (2) ____ knäck, (3) ____ fläsk från grisen, (4) ____ krams, längre långdans och raskare räv på isen.",
+          "slots": [
+            {
+              "label": "1",
+              "answer": "Rymligare",
+              "accept": [
+                "Rymligare säck"
+              ]
+            },
+            {
+              "label": "2",
+              "answer": "Segare",
+              "accept": [
+                "Segare knäck"
+              ]
+            },
+            {
+              "label": "3",
+              "answer": "Fetare",
+              "accept": [
+                "Fetare fläsk"
+              ]
+            },
+            {
+              "label": "4",
+              "answer": "Krimsigare",
+              "accept": [
+                "Krimsigare krams",
+                "Krimsigare"
+              ]
+            }
           ],
-          "hostNote": "Jingle Bells. Mitt förslag, byt gärna.",
-          "theme": "Jullåtar – fyll i texten",
+          "theme": "Jullåtar",
           "block": "5"
         },
         {
-          "type": "text",
-          "text": "Stilla natt, heliga natt! Allt är frid. ____ ____ skiner på barnet i stallets strå.",
-          "answer": "Stjärnan blid",
-          "accept": [
-            "Stjärnan blid.",
-            "stjärnan blid"
-          ],
-          "hostNote": "Stilla natt. Mitt förslag, byt gärna.",
-          "theme": "Jullåtar – fyll i texten",
-          "block": "5"
-        },
-        {
-          "theme": "Listan",
+          "theme": "Listorna",
           "type": "fill",
           "text": "SVT:s julkalendrar 2000–2007",
           "slots": [
             {
               "label": "2000",
               "answer": "Ronny & Julia",
-              "accept": [
-                "Ronny och Julia"
-              ]
+              "given": true
             },
             {
               "label": "2001",
@@ -250,15 +277,16 @@
             {
               "label": "2003",
               "answer": "Håkan Bråkan",
-              "given": true
+              "accept": [
+                "Håkan Bråkan & Josef",
+                "Håkan Bråkan och Josef",
+                "Håkan Brakan"
+              ]
             },
             {
               "label": "2004",
               "answer": "Allrams höjdarpaket",
-              "accept": [
-                "Allram",
-                "Allram Est"
-              ]
+              "given": true
             },
             {
               "label": "2005",
@@ -277,7 +305,88 @@
               "answer": "En riktig jul"
             }
           ],
-          "block": ""
+          "block": "6"
+        },
+        {
+          "type": "fill",
+          "text": "Årets julklapp 2020–2026",
+          "slots": [
+            {
+              "label": "2020",
+              "answer": "Stormköket",
+              "given": true
+            },
+            {
+              "label": "2021",
+              "answer": "Evenemangsbiljetten",
+              "accept": [
+                "Evenemangsbiljett",
+                "Evenemangsbiljetter",
+                "Biljett",
+                "Biljetten",
+                "Konsertbiljett",
+                "Konsertbiljetten"
+              ]
+            },
+            {
+              "label": "2022",
+              "answer": "Det hemstickade plagget",
+              "accept": [
+                "Hemstickat plagg",
+                "Hemstickat",
+                "Stickat plagg",
+                "Hemstickade plagg",
+                "Hemstickade plagget",
+                "Det stickade plagget"
+              ]
+            },
+            {
+              "label": "2023",
+              "answer": "Sällskapsspelet",
+              "given": true
+            },
+            {
+              "label": "2024",
+              "answer": "Unisexdoften",
+              "accept": [
+                "Unisexdoft",
+                "Unisexparfym",
+                "Unisexparfymen",
+                "Unisex-doften",
+                "Unisex doft",
+                "Unisex parfym"
+              ]
+            },
+            {
+              "label": "2025",
+              "answer": "Vuxenleksaken",
+              "accept": [
+                "Vuxenleksak",
+                "Vuxenleksaker",
+                "Leksak för vuxna",
+                "Leksaker för vuxna",
+                "Vuxen leksak"
+              ]
+            },
+            {
+              "label": "2026",
+              "answer": "Startnumret till ett motionslopp",
+              "accept": [
+                "Startnummer",
+                "Startnumret",
+                "Startnummer till motionslopp",
+                "Startnummer till ett motionslopp",
+                "Startplats",
+                "Startplats i motionslopp",
+                "Motionslopp",
+                "Motionsloppet",
+                "Nummerlapp",
+                "Nummerlappen"
+              ]
+            }
+          ],
+          "theme": "Listorna",
+          "block": "6"
         }
       ],
       "music": []
@@ -294,142 +403,26 @@
       "clues": [
         {
           "points": 10,
-          "text": "UTKAST: Vi rullar mot en stad vars namn nästan smakar druva på landets eget språk. Här låg en gång ett romerskt läger vid floden som sägs vara blå."
+          "text": "I vår stad sticker man ut hakan som centrum för klassisk musik och drömtydning. Hit reser vi längs en flod som sägs vara blå, men som mest är brun."
         },
         {
           "points": 8,
-          "text": "UTKAST: Här dansade en hel kongress i stället för att arbeta, och en läkare lät folk ligga på soffan och prata om mamma."
+          "text": "Stadens färger är rött och vitt i dubbel bemärkelse. Vikingarna var bland de första som hittade hit."
         },
         {
           "points": 6,
-          "text": "UTKAST: En kejsarinna med smeknamn som en syster, vita hästar som dansar och gossar som sjunger."
+          "text": "Fastän landet i norr är mest känt för den här maträtten så vann vi ändå. Staden hade varit förbjuden om den grundades i dag."
         },
         {
           "points": 4,
-          "text": "UTKAST: Staden har gett namn åt en schnitzel, en korv och ett bröd som danskarna bakar. Härifrån sänds nyårskonserten."
+          "text": "Staden har gett namn åt en schnitzel, en korv och ett bröd som danskarna bakar. Härifrån sänds nyårskonserten."
         },
         {
           "points": 2,
-          "text": "UTKAST: Vi kliver av i Österrikes huvudstad, valsens och Mozarts stad, för en bit Sachertårta."
+          "text": "Vi kliver av i Österrikes huvudstad, valsens och Mozarts stad, för en bit Sachertårta."
         }
       ],
       "questions": [
-        {
-          "type": "fill",
-          "text": "SVT:s julvärdar 2015–2022",
-          "slots": [
-            {
-              "label": "2015",
-              "answer": "Gina Dirawi",
-              "accept": [
-                "Dirawi",
-                "Gina"
-              ]
-            },
-            {
-              "label": "2016",
-              "answer": "Sanna Nielsen",
-              "accept": [
-                "Sanna"
-              ]
-            },
-            {
-              "label": "2017",
-              "answer": "Kattis Ahlström",
-              "given": true
-            },
-            {
-              "label": "2018",
-              "answer": "Kattis Ahlström",
-              "given": true
-            },
-            {
-              "label": "2019",
-              "answer": "Marianne Mörck",
-              "accept": [
-                "Mörck",
-                "Marianne Mörk",
-                "Mörk"
-              ]
-            },
-            {
-              "label": "2020",
-              "answer": "Lars Lerin",
-              "accept": [
-                "Lerin"
-              ]
-            },
-            {
-              "label": "2021",
-              "answer": "Sofia Helin",
-              "accept": [
-                "Helin"
-              ]
-            },
-            {
-              "label": "2022",
-              "answer": "Tareq Taylor",
-              "accept": [
-                "Tareq",
-                "Taylor",
-                "Tarek Taylor"
-              ]
-            }
-          ],
-          "theme": "Julkul",
-          "block": "1"
-        },
-        {
-          "type": "choice",
-          "text": "Vilken färg har renens ögon på vintern?",
-          "hostNote": "Intro: renens ögon byter färg mellan sommar och vinter.",
-          "options": [
-            "Gula",
-            "Blå",
-            "Röda",
-            "Svarta"
-          ],
-          "answer": "Blå",
-          "theme": "Vetenskap",
-          "block": "2"
-        },
-        {
-          "type": "text",
-          "text": "Vilket är det enda hjortdjuret där även honorna har horn?",
-          "answer": "Renen",
-          "accept": [
-            "Ren",
-            "Renar",
-            "Renarna",
-            "Caribou",
-            "Karibu"
-          ],
-          "theme": "Vetenskap",
-          "block": "2"
-        },
-        {
-          "theme": "Julgodis",
-          "type": "text",
-          "text": "Vad heter Haribos variant av Juleskum?",
-          "answer": "Jul&skum",
-          "accept": [
-            "Jul & skum",
-            "Jul och skum",
-            "Julskum"
-          ],
-          "block": "3"
-        },
-        {
-          "theme": "Julgodis",
-          "type": "text",
-          "text": "Vad heter Cloettas sommarversion av Juleskum?",
-          "answer": "Juliskum",
-          "accept": [
-            "Juli-skum",
-            "Juli skum"
-          ],
-          "block": "3"
-        },
         {
           "theme": "Religion",
           "type": "text",
@@ -441,26 +434,62 @@
             "Att komma",
             "Ankomma"
           ],
-          "block": "4"
+          "block": "1",
+          "hostNote": "Intro: Wien är en stad full av kyrkor, och julen är ju från början en kristen högtid."
         },
         {
           "theme": "Religion",
-          "type": "choice",
+          "type": "text",
           "text": "Vilken religion har flest följare i dag?",
-          "options": [
-            "Islam",
-            "Hinduism",
-            "Kristendom",
-            "Buddhism"
-          ],
           "answer": "Kristendom",
-          "block": "4"
+          "accept": [
+            "Kristendomen",
+            "Kristna",
+            "Kristen",
+            "Den kristna",
+            "Christianity"
+          ],
+          "block": "1"
+        },
+        {
+          "theme": "Mat",
+          "type": "text",
+          "text": "Vilken fisk är ansjovisen i Janssons frestelse?",
+          "answer": "Skarpsill",
+          "accept": [
+            "Skarpsillen",
+            "Vassbuk"
+          ],
+          "block": "2",
+          "hostNote": "Intro: Wien bjuder på schnitzel och tårta. Men vad kan ni egentligen om julmat?"
+        },
+        {
+          "theme": "Mat",
+          "type": "text",
+          "text": "I vilket land är det populärt att äta KFC på julafton?",
+          "answer": "Japan",
+          "accept": [
+            "I Japan"
+          ],
+          "block": "2"
+        },
+        {
+          "theme": "Krig",
+          "type": "text",
+          "text": "Vilket land bildade Österrike stormakt med?",
+          "answer": "Ungern",
+          "accept": [
+            "Hungary",
+            "Ungärn",
+            "Österrike-Ungern"
+          ],
+          "block": "3",
+          "hostNote": "Intro: Från Wien styrdes ett kejsardöme som drogs in i första världskriget. Julfreden 1914 var ett spontant vapenstillestånd under första världskriget. Soldaterna klev upp ur skyttegravarna, sjöng julsånger och spelade fotboll med varandra."
         },
         {
           "theme": "Krig",
           "type": "text",
           "text": "Vilken händelse blev startskottet för första världskriget?",
-          "hostNote": "Intro: julfreden 1914 var ett spontant vapenstillestånd under första världskriget.",
           "answer": "Skotten i Sarajevo",
           "accept": [
             "Mordet på ärkehertig Franz Ferdinand",
@@ -468,7 +497,7 @@
             "Franz Ferdinand",
             "Sarajevo"
           ],
-          "block": "5"
+          "block": "3"
         },
         {
           "theme": "Sport",
@@ -484,28 +513,74 @@
             "Funktionsnedsatt",
             "Migrantarbetare"
           ],
+          "block": "3"
+        },
+        {
+          "type": "text",
+          "text": "Hur många armar har en snöflinga?",
+          "answer": "Sex",
+          "accept": [
+            "6",
+            "Sex armar",
+            "6 armar",
+            "Sex stycken",
+            "6 st"
+          ],
+          "theme": "Vetenskap",
+          "block": "4",
+          "hostNote": "Intro: Från vals till vetenskap. Tre frågor om vintern och julen."
+        },
+        {
+          "type": "text",
+          "text": "Från vilken blomma kommer saffran?",
+          "answer": "Krokus",
+          "accept": [
+            "Saffranskrokus",
+            "Krokusen",
+            "Crocus",
+            "En krokus"
+          ],
+          "theme": "Vetenskap",
+          "block": "4"
+        },
+        {
+          "type": "text",
+          "text": "Vad kallas årets kortaste dag?",
+          "answer": "Vintersolståndet",
+          "accept": [
+            "Vintersolstånd",
+            "Vinter solståndet",
+            "Vintersolståndet.",
+            "Midvinter",
+            "Midvintersolståndet",
+            "Winter solstice"
+          ],
+          "theme": "Vetenskap",
+          "block": "4"
+        },
+        {
+          "theme": "Julgodis",
+          "type": "text",
+          "text": "Vad heter Haribos variant av Juleskum?",
+          "answer": "Jul&skum",
+          "accept": [
+            "Jul & skum",
+            "Jul och skum",
+            "Julskum"
+          ],
+          "block": "5",
+          "hostNote": "Intro: Till vin vill man ofta ha något sött, och något som är sött är Juleskum. Nyligen lanserade Haribo en konkurrent till Cloettas Juleskum, vilket skapade lite av en kontrovers."
+        },
+        {
+          "theme": "Julgodis",
+          "type": "text",
+          "text": "Cloetta har sedan ett tag tillbaka släppt en sommarversion av sin klassiska skumtomte. Vad heter den?",
+          "answer": "Juliskum",
+          "accept": [
+            "Juli-skum",
+            "Juli skum"
+          ],
           "block": "5"
-        },
-        {
-          "theme": "Mat",
-          "type": "text",
-          "text": "Vilken fisk är ansjovisen i Janssons frestelse?",
-          "answer": "Skarpsill",
-          "accept": [
-            "Skarpsillen",
-            "Vassbuk"
-          ],
-          "block": "6"
-        },
-        {
-          "theme": "Mat",
-          "type": "text",
-          "text": "I vilket land är det populärt att äta KFC på julafton?",
-          "answer": "Japan",
-          "accept": [
-            "I Japan"
-          ],
-          "block": "6"
         },
         {
           "theme": "Idiotfrågan",
@@ -520,77 +595,57 @@
         },
         {
           "type": "fill",
-          "text": "Årets julklapp 2015–2022",
+          "text": "Vilket land hör seden till? Länderna: Guatemala, Italien, Norge, Spanien, Tjeckien, Ukraina, Venezuela.",
+          "hostNote": "Intro: Julen firas på många sätt. Här är sju seder från sju länder. Para ihop varje sed med rätt land.",
           "slots": [
             {
-              "label": "2015",
-              "answer": "Robotdammsugare",
+              "label": "Slår på en vedstock tills den bajsar godis",
+              "answer": "Spanien",
               "accept": [
-                "Robotdammsugaren",
-                "Robot-dammsugare"
+                "Katalonien",
+                "Spain"
               ]
             },
             {
-              "label": "2016",
-              "answer": "VR-glasögon",
-              "given": true
-            },
-            {
-              "label": "2017",
-              "answer": "Elcykel",
+              "label": "Ogifta kvinnor kastar en sko över axeln för att se om de blir gifta",
+              "answer": "Tjeckien",
               "accept": [
-                "Elcykeln",
-                "El-cykel",
-                "Elcyklar"
+                "Czechia",
+                "Tjeckiska republiken",
+                "Tjekien"
               ]
             },
             {
-              "label": "2018",
-              "answer": "Återvunnet plagg",
+              "label": "Åker rullskridskor till julottan",
+              "answer": "Venezuela"
+            },
+            {
+              "label": "Gömmer kvastarna på julafton så att häxorna inte tar dem",
+              "answer": "Norge",
               "accept": [
-                "Det återvunna plagget",
-                "Återvunna plagg",
-                "Återvunna kläder",
-                "Second hand",
-                "Secondhand",
-                "Begagnade kläder"
+                "Norway"
               ]
             },
             {
-              "label": "2019",
-              "answer": "Mobillåda",
+              "label": "Pyntar granen med spindelnät",
+              "answer": "Ukraina",
               "accept": [
-                "Mobillådan",
-                "Mobil-låda"
+                "Ukraine"
               ]
             },
             {
-              "label": "2020",
-              "answer": "Stormkök",
-              "given": true
+              "label": "Bränner en djävulsfigur på gatan",
+              "answer": "Guatemala"
             },
             {
-              "label": "2021",
-              "answer": "Evenemangsbiljett",
+              "label": "Häxan Befana kommer med presenterna",
+              "answer": "Italien",
               "accept": [
-                "Evenemangsbiljetten",
-                "Evenemangsbiljetter",
-                "Biljett",
-                "Konsertbiljett"
-              ]
-            },
-            {
-              "label": "2022",
-              "answer": "Hemstickat plagg",
-              "accept": [
-                "Det hemstickade plagget",
-                "Hemstickat",
-                "Stickat plagg",
-                "Hemstickade plagg"
+                "Italy"
               ]
             }
           ],
-          "theme": "Listan",
+          "theme": "Kombinera seden med landet",
           "block": ""
         }
       ],

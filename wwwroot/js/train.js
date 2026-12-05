@@ -157,3 +157,18 @@ function questionImage(q, blur) {
   if (!q.image) return '';
   return `<div class="qimg"><img class="${blur && q.reveal === 'blur' ? 'blur' : ''}" src="${esc(imageUrl(q.image))}" alt=""></div>`;
 }
+
+// A tap on a question picture shows it over the whole screen; a tap anywhere closes it again.
+document.addEventListener('click', e => {
+  const open = document.querySelector('.lightbox');
+  if (open) { open.remove(); return; }
+  const img = e.target.closest && e.target.closest('.qimg img');
+  if (!img) return;
+  const box = document.createElement('div');
+  box.className = 'lightbox';
+  const big = document.createElement('img');
+  big.src = img.src;
+  big.alt = '';
+  box.appendChild(big);
+  document.body.appendChild(box);
+});

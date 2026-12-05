@@ -209,24 +209,32 @@
   const PH = '<span class="ph">Platshållare – inte en riktig fråga</span>';
 
   // One part of the round: every question in it with its right answer and what the teams wrote.
-  function unitCards(s, u, answers, gradable) {
+  // What the host reads out before a part: the first question's note, when it is an intro.
+  function introOf(u) {
+    const note = u.questions[0]?.hostNote || '';
+    return /^Intro:/.test(note) ? note.replace(/^Intro:\s*/, '') : '';
+  }
+
+  function unitCards(s, u, answers, gradable, introShown) {
     const many = u.questions.length > 1;
-    const head = many ? `<div class="card"><span class="badge">${u.questions.length} frågor på en skärm hos lagen</span>
-        <h2>${esc(u.name ? u.name + '. ' : '')}${esc(u.title || 'Frågor')}</h2></div>` : '';
+    const intro = introShown ? '' : introOf(u);
+    const head = many || intro ? `<div class="card">${many ? `<span class="badge">${u.questions.length} frågor på en skärm hos lagen</span>
+        <h2>${esc(u.name ? u.name + '. ' : '')}${esc(u.title || 'Frågor')}</h2>` : ''}
+        ${intro ? `<p class="intro">${esc(intro)}</p>` : ''}</div>` : '';
     return head + u.questions.map(q => {
       const worth = q.type === 'who' ? 'poäng enligt ledtråden' : partial(q) ? `upp till ${q.max} p` : `${q.points} p`;
       const name = many ? esc(u.name || '') + q.label : q.isMusic ? 'Musikfråga' : 'Fråga';
       const clues = q.clues ? `<ol class="clues" style="margin-top:10px">${q.clues.map((c, i) =>
         `<li class="${gradable || q.clueIndex == null ? '' : i < q.clueIndex ? 'passed' : i === q.clueIndex ? 'now' : ''}"><span class="pts">${c.points} p</span><span>${esc(c.text)}</span></li>`).join('')}</ol>` : '';
       const right = q.type === 'fill'
-        ? `<div class="rows" style="margin:8px 0 10px">${(q.slots || []).map(x => `<div class="row${x.given ? ' given' : ''}"><span class="lab">${esc(x.label)}</span>
+        ? `<div class="rows${(q.slots || []).some(x => (x.label || '').length > 6) ? ' long' : ''}" style="margin:8px 0 10px">${(q.slots || []).map(x => `<div class="row${x.given ? ' given' : ''}"><span class="lab">${esc(x.label)}</span>
             <span class="val">${esc(x.answer || '')}${x.given ? ' <span class="muted">(lagen får den)</span>' : ''}</span></div>`).join('')}</div>`
         : `<p style="margin:6px 0 10px">Rätt svar: <b class="gold">${esc(withUnit(q, q.answer || ''))}</b></p>`;
       return `<div class="card">${q.placeholder ? PH : ''}
         <span class="badge">${[name, q.theme ? esc(q.theme) : '', worth, kinds[q.type] || q.type, q.image ? 'bild' : ''].filter(Boolean).join(' · ')}</span>
         <${many ? 'p class="subq"' : 'h2'}>${esc(q.text)}</${many ? 'p' : 'h2'}>${questionImage(q, false)}${clues}
         ${q.options && q.type === 'choice' ? `<p class="muted" style="margin-top:6px">${q.options.map(esc).join(' · ')}</p>` : ''}
-        ${q.hostNote ? `<p class="gold" style="margin-top:6px">${esc(q.hostNote)}</p>` : ''}
+        ${q.hostNote && !(q === u.questions[0] && introOf(u)) ? `<p class="gold" style="margin-top:6px">${esc(q.hostNote.replace(/^Intro:\s*/, ''))}</p>` : ''}
         ${right}${answersHtml(s, gradable, q, answers[q.index] || {})}</div>`;
     }).join('');
   }
@@ -290,7 +298,7 @@
       case 'Revealed':
         return [`${roundLabel(s)} – framme`,
           `<div class="card"><span class="badge">Vi är framme i</span><div class="big">${esc(s.destination)}</div>
-            ${s.fact ? `<p class="muted" style="margin-top:8px">${esc(s.fact)}</p>` : ''}</div>
+</div>
            <div class="card">${journeyHtml(s, s.journeyResults || {}, false)}</div>`,
           nextBtn('Första frågan')];
 
@@ -300,6 +308,13 @@
         const done = s.teams.filter(t => (s.answered || {})[t.id] === n).length;
         const last = s.current >= s.unitCount - 1;
         const tally = `${done} av ${s.teams.length} lag har svarat${n > 1 ? ' på allt' : ''}`;
+        if (!s.sent) {
+          return [`${roundLabel(s)} – del ${s.current + 1} av ${s.unitCount}, läs upp`,
+            `<div class="card"><span class="badge">Lagen ser inte detta än · läs upp</span>
+               ${introOf(u) ? `<p class="intro">${esc(introOf(u))}</p>` : '<p>Läs upp frågorna. När du är klar skickar du dem till mobilerna.</p>'}</div>
+             ${unitCards(s, u, s.answers || {}, false, true)}`,
+            nextBtn('Skicka frågorna till mobilerna')];
+        }
         return [`${roundLabel(s)} – del ${s.current + 1} av ${s.unitCount}`,
           `${unitCards(s, u, s.answers || {}, false)}
            <p class="muted" style="margin:4px 2px">Lagen kan bläddra tillbaka och ändra sina svar tills omgången stängs. Inget rättas förrän i slutet av kvällen.</p>`,
@@ -358,6 +373,7 @@
         break;
       }
       case 'joinqr': showQr('Skanna för att gå med', baseUrl() + '/'); break;
+      case 'export': location.href = '/export?pin=' + encodeURIComponent(pin); break;
       case 'newgame':
         if (!state.teams.length || confirm('Starta en ny spelomgång? Alla lag och poäng tas bort.')) send('NewGame');
         break;

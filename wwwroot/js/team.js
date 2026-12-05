@@ -136,12 +136,13 @@
       const now = s.roundIndex + ':' + s.current;
       if (now !== seenCurrent) { seenCurrent = now; viewUnit = s.current; }
       viewUnit = Math.max(0, Math.min(viewUnit, s.units.length - 1));
+      if (s.current >= 0 && viewUnit > s.current) viewUnit = s.current;
     } else seenCurrent = null;
 
     // Redraw the screen only when it really is another screen: a broadcast caused by another
     // team, or the next clue arriving, must not wipe a half-typed answer.
     const whole = ['Lobby', 'Standings', 'Final', 'Revealed', 'JourneyClosed', 'Grading'].includes(s.phase);
-    const place = [s.phase, s.roundIndex, s.phase === 'Question' ? viewUnit : s.grade?.unit.index].join('|');
+    const place = [s.phase, s.roundIndex, s.phase === 'Question' ? viewUnit + '/' + s.units.length : s.grade?.unit.index].join('|');
     const key = place + '|' + (whole ? JSON.stringify([s.teams, s.myJourney, s.answers]) : '');
     if (key !== screenKey) {
       flush();
@@ -182,7 +183,7 @@
       return;
     }
 
-    if (s.phase !== 'Question') return;
+    if (s.phase !== 'Question' || !s.units.length) return;
     const u = s.units[viewUnit], mine = s.myAnswers || {};
     const text = i => mine[i]?.text || '';
     document.querySelectorAll('.option[data-q]').forEach(b => b.classList.toggle('chosen', text(b.dataset.q) === b.dataset.value));
@@ -261,7 +262,7 @@
             <div class="big">${esc(s.destination)}</div>
             <p style="margin-top:10px">${mine?.correct === true ? `Rätt! +${mine.points} poäng`
               : mine ? 'Tyvärr, fel resmål' : 'Ni svarade inte'}</p>
-            ${s.fact ? `<p class="muted" style="margin-top:8px">${esc(s.fact)}</p>` : ''}</div>
+</div>
           <div class="card result-list">${s.teams.map(t => {
             const a = results[t.id];
             return `<div class="res"><span class="dot" style="background:${esc(t.color)}"></span>
@@ -271,6 +272,8 @@
       }
 
       case 'Question':
+        // Nothing has been sent to the phones yet: the host is reading the questions out.
+        if (!s.units.length) return [`${train('idle', '')}<div class="card center"><h2>Lyssna på spelledaren</h2></div>`, ''];
         return unitScreen(s);
 
       case 'Standings':
@@ -305,11 +308,9 @@
 
   function unitScreen(s) {
     const u = s.units[viewUnit], mine = s.myAnswers || {}, live = viewUnit === s.current;
-    const head = u.questions.length > 1 ? `<div class="card"><span class="badge">${esc(u.title || 'Frågor')}</span>
-        <h2>${u.questions.length} frågor på en gång</h2>
-        <p class="muted" style="margin-top:6px">Svara i vilken ordning ni vill. Ni kan bläddra tillbaka och ändra tills omgången stängs.</p></div>` : '';
+    const head = '';
     const cards = u.questions.map(q => `<div class="card sub">${subBadge(u, q)}<p class="subq">${esc(q.text)}</p>
-      ${questionImage(q, live)}${q.isMusic ? '<p class="muted" style="margin-bottom:8px">Lyssna på musiken!</p>' : ''}${control(q, mine[q.index], live)}</div>`).join('');
+      ${questionImage(q, live)}${control(q, mine[q.index], live)}</div>`).join('');
     return [head + cards, `<div class="unit-nav"><button class="btn ghost" id="prevUnit">‹ Förra</button>
       <span id="unitCount"></span><button class="btn ghost" id="nextUnit">Nästa ›</button></div>`];
   }
@@ -322,25 +323,21 @@
         return `<div class="options">${(q.options || []).map(o =>
           `<button class="option" data-q="${q.index}" data-value="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
       case 'order':
-        return `<p class="muted" style="margin-bottom:8px">Tryck på alternativen i rätt ordning.</p>
-          <div class="options">${(q.options || []).map(o =>
+        return `<div class="options">${(q.options || []).map(o =>
             `<button class="order-item" data-q="${q.index}" data-value="${esc(o)}"><span class="num"></span>${esc(o)}</button>`).join('')}
             <button class="btn ghost" id="orderReset">Börja om</button></div><div class="saved" id="orderSent"></div>`;
       case 'who':
         // Answered while its clues are read out; afterwards it is only shown.
         if (!live || !q.clue) return `<p>${a ? `Ert svar: <b>${esc(a.text)}</b> – låst på ${a.awarded} poäng` : 'Ni svarade inte.'}</p>`;
-        return `<p class="muted" style="margin-bottom:8px">Ledtrådarna blir lättare och poängen färre. Svara när ni vet.</p>
-          <div id="whoLevels"></div><div class="who-clue" id="whoClue"></div><div class="saved" id="whoMine"></div>
+        return `<div id="whoLevels"></div><div class="who-clue" id="whoClue"></div><div class="saved" id="whoMine"></div>
           <div class="sent error" id="whoError"></div>
           <form class="answer-row" id="whoForm" data-q="${q.index}" autocomplete="off">
             <input id="whoAnswer" type="text" maxlength="120" placeholder="Vem eller vad?" enterkeyhint="send" autocapitalize="words">
             <button class="btn" type="submit" id="whoBtn">Svara</button></form>`;
       case 'list':
-        return `<p class="muted" style="margin-bottom:8px">Ett svar per rad. Ett poäng per rätt.</p>
-          <ol class="rows">${Array.from({ length: q.max }, () => `<li>${field('list', 'maxlength="40" autocapitalize="words"')}</li>`).join('')}</ol>${saved}`;
+        return `<ol class="rows">${Array.from({ length: q.max }, () => `<li>${field('list', 'maxlength="40" autocapitalize="words"')}</li>`).join('')}</ol>${saved}`;
       case 'fill':
-        return `<p class="muted" style="margin-bottom:8px">Fyll i de tomma raderna. Ett poäng per rätt.</p>
-          <div class="rows">${(q.slots || []).map(x => `<div class="row${x.given ? ' given' : ''}"><span class="lab">${esc(x.label)}</span>
+        return `<div class="rows${(q.slots || []).some(x => (x.label || '').length > 6) ? ' long' : ''}">${(q.slots || []).map(x => `<div class="row${x.given ? ' given' : ''}"><span class="lab">${esc(x.label)}</span>
             ${x.given ? `<span class="val">${esc(x.answer || '')}</span>` : field('fill', 'maxlength="60" autocapitalize="sentences"')}</div>`).join('')}</div>${saved}`;
       case 'number':
         return field('number', `maxlength="20" inputmode="decimal" placeholder="Ert tal${q.unit ? ` (${esc(q.unit)})` : ''} – närmast vinner"`) + saved;
